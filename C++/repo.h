@@ -1,6 +1,7 @@
 #pragma once
-#include <vector>
 #include "domain.h"
+#include <vector>
+
 using std::vector;
 
 class RepoException {
@@ -22,12 +23,11 @@ public:
 	Repo() : next_id{ 1 } {}
 
 	~Repo() = default;
-	
+
 	void add(Carte& book);
 
 	void remove(int id);
 
-	//void update_by_parameter(Carte& book, void(Carte::*setter)(const string&), const string& parameter) const;
 	void update_title(int id, const string& title);
 	void update_author(int id, const string& author);
 	void update_genre(int id, const string& genre);
@@ -35,9 +35,9 @@ public:
 
 	Carte& get_by_id(int id);
 
-    const vector<Carte>& get_all() const {  
-       return books;  
-    }
+	const vector<Carte>& get_all() const {
+		return books;
+	}
 
 	size_t get_size() const {
 		return books.size();

@@ -2,8 +2,10 @@
 #include "service.h"
 #include <iostream>
 #include <string>
+#include <vector>
 
 using std::string;
+using std::vector;
 using std::cin;
 using std::cout;
 
@@ -17,6 +19,7 @@ public:
 	void print_menu_update_option();
 	void print_menu_filter_option();
 	void print_menu_sort_option();
+	void print_menu_rental_cart();
 	bool print_all(const vector<Carte>& carti);
 
 	string read_string(const string& prompt);
@@ -35,6 +38,10 @@ public:
 	void sort_title();
 	void sort_author();
 	void sort_year_and_genre();
+	void clear_cart();
+	void add_cart();
+	void generate_cart();
+	void export_cart();
 
 	void invalid();
 	void improved_visuals();

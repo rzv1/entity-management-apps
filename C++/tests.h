@@ -1,6 +1,6 @@
 #pragma once
 
-class Tests{
+class Tests {
 private:
 	void run_test_domain();
 	void run_test_repo();
