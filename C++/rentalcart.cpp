@@ -24,6 +24,7 @@ int Rentalcart::random_int(int limit) {
 
 bool Rentalcart::clear_cart() {
 	books.clear();
+	notify();
 	return true;
 }
 
@@ -34,6 +35,7 @@ bool Rentalcart::add_cart(vector<Carte>& carti) {
 		size++;
 		gasit = true;
 	}
+	notify();
 	return gasit;
 }
 
@@ -48,10 +50,12 @@ bool Rentalcart::generate_cart(int n) {
 		book.set_id(id);
 		books.push_back(book);
 	}
+	notify();
 	return true;
 }
 
 bool Rentalcart::export_cart(string filename) {
+	filename += ".csv";
 	std::ofstream fout(filename);
 
 	fout << "ID,Title,Author,Genre,Year\n";
