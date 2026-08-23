@@ -1,11 +1,18 @@
 package com.org.example.domain.duck;
 
+import com.org.example.domain.card.Card;
+import com.org.example.domain.card.SwimFlyersCard;
+
+import java.util.List;
+
 public class FlyingAndSwimmingDuck extends Duck implements Inotator, Zburator{
-    public FlyingAndSwimmingDuck(Long id, String password, String email, String username, String type, Double viteza, Double rezistenta) {
-        super(id, password, email, username, type, viteza, rezistenta);
+    public FlyingAndSwimmingDuck(String password, String email, String username) {
+        super(password, email, username);
     }
 
-    public FlyingAndSwimmingDuck() {
+    @Override
+    public Card<? extends Duck> getCard(String name, List<Duck> members) {
+        return new SwimFlyersCard(name, members);
     }
 
     @Override

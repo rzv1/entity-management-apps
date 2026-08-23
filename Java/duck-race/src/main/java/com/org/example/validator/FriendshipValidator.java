@@ -1,12 +1,12 @@
 package com.org.example.validator;
 
 import com.org.example.exceptions.ValidationException;
-import com.org.example.repo.FriendshipDTO;
+import com.org.example.dto.FriendshipDTO;
 
-public class FriendshipValidator implements Validator<FriendshipDTO>{
+public class FriendshipValidator implements Validator<FriendshipDTO> {
     @Override
     public void validate(FriendshipDTO f) throws ValidationException {
-        if (f.id() <= 0 || f.id() > 10000)
-            throw new ValidationException("Invalid id.");
+        if(f.user1Id().equals(f.user2Id()))
+            throw new ValidationException("Friendship not suitable.");
     }
 }

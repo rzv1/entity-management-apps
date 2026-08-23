@@ -2,52 +2,130 @@ package com.org.example.service;
 
 import com.org.example.domain.*;
 import com.org.example.domain.duck.Duck;
-import com.org.example.domain.duck.FlyingAndSwimmingDuck;
-import com.org.example.domain.duck.FlyingDuck;
-import com.org.example.domain.duck.SwimmingDuck;
-import com.org.example.exceptions.InvalidUsageException;
-import com.org.example.exceptions.UserNotFoundException;
-import com.org.example.repo.UserRepo;
+import com.org.example.exceptions.ValidationException;
+import com.org.example.observer.Observable;
+import com.org.example.observer.Observer;
+import com.org.example.repository.DuckRepo;
+import com.org.example.repository.FriendshipRepo;
+import com.org.example.repository.PersonRepo;
+import com.org.example.repository.UserRepo;
+import com.org.example.util.event.EntityChangeEvent;
+import com.org.example.util.event.EntityChangeEventType;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import org.mindrot.jbcrypt.BCrypt;
 
-import com.org.example.validator.UserValidator;
-
-import java.io.FileNotFoundException;
-import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
-public class UserService {
-    private final UserRepo ur;
-    private final UserValidator personValidator;
-    private final UserValidator duckValidator;
+public class UserService implements Observable<EntityChangeEvent<Chat>> {
+    private final UserRepo repo;
+    private final DuckRepo dRepo;
+    private final PersonRepo pRepo;
+    private final FriendshipRepo fRepo;
+    private final ObservableList<Observer<EntityChangeEvent<Chat>>> observers = FXCollections.observableArrayList();
+    //private final List<Chat> chats;
 
-    public UserService(UserRepo ur, UserValidator personValidator, UserValidator duckValidator) {
-        this.ur = ur;
-        this.personValidator = personValidator;
-        this.duckValidator = duckValidator;
+    public UserService(UserRepo repo, DuckRepo dRepo, PersonRepo pRepo, FriendshipRepo fRepo) {
+        this.repo = repo;
+        this.dRepo = dRepo;
+        this.pRepo = pRepo;
+        this.fRepo = fRepo;
     }
 
-    public void addPerson(Long id, String username, String email, String password, String lastName, String firstName, LocalDate birthday, String job, Long empathy) throws FileNotFoundException {
-        Person p = new Person(id, username, email, password, lastName, firstName, birthday, job, empathy);
-        personValidator.validate(p);
-        ur.add(p);
+    public User verifyLogin(String username, String password){
+        return repo.findLogin(username, password)
+                .orElseThrow(() -> new ValidationException("wrong credentials"));
     }
 
-    public void addDuck(Long id, String username, String email, String password, String type, Double speed, Double res) throws FileNotFoundException {
-        Duck d = switch (type) {
-            case "FLYING" -> new SwimmingDuck(id, username, email, password, type, speed, res);
-            case "SWIMMING" -> new FlyingDuck(id, username, email, password, type, speed, res);
-            case "FLYING_AND_SWIMMING" -> new FlyingAndSwimmingDuck(id, username, email, password, type, speed, res);
-            default -> throw new InvalidUsageException();
-        };
-        duckValidator.validate(d);
-        ur.add(d);
+    public List<User> getUsers(User myUser){
+        List<User> users = new ArrayList<>();
+        List<Duck> ducks = (List<Duck>) dRepo.getAll();
+        List<Person> people = (List<Person>) pRepo.getAll();
+        if(!ducks.isEmpty())
+            users.addAll(ducks);
+        if(!people.isEmpty())
+            users.addAll(people);
+        if(myUser != null)
+            users.remove(myUser);
+        return users;
     }
 
-    public void remove(Long id) throws UserNotFoundException, FileNotFoundException {
-        ur.remove(id);
+    public User find(Long id){
+        var user1 = dRepo.find(id);
+        var user2 = pRepo.find(id);
+        return user1.isEmpty() ? user2.orElseThrow() : user1.orElseThrow();
     }
 
-    public List<User> getAll() {
-        return ur.getAll();
+    public List<Chat> getChats(User forThisUser){
+        return (List<Chat>) repo.getChats(forThisUser);
+    }
+
+    public String getOtherUsername(Long id, User myUser){
+        List<User> users = new ArrayList<>(((List<Long>) repo.getChatMembers(id)).stream().map(this::find).toList());
+        users.remove(myUser);
+        return users.get(0).getUsername();
+    }
+
+    public List<Message> getMessages(Long chatId){
+        return (List<Message>) repo.getMessages(chatId);
+    }
+
+    public Message findMessage(Long id){
+        return repo.findMessage(id);
+    }
+
+    public void addChat(String name, List<Long> users){
+        repo.addChat(name, users);
+        notifyObservers(new EntityChangeEvent<>(EntityChangeEventType.CHAT_ADD, null, null));
+    }
+
+    public void addMessage(String text, Long chatId, Long fromId, Long replyToId){
+        repo.addMessage(text, chatId, fromId, replyToId);
+        notifyObservers(new EntityChangeEvent<>(EntityChangeEventType.MESSAGE_ADD, null, null));
+    }
+
+    public List<User> getFriends(User withUser){
+        return fRepo.getFriends(withUser.getId()).stream().map(this::find).toList();
+    }
+
+    public List<Request> getRequests(User forUser){
+        return fRepo.getRequests(forUser.getId());
+    }
+
+    public void addRequest(User fromUser, User toUser){
+        fRepo.addRequest(fromUser.getId(), toUser.getId(), RequestType.PENDING);
+        notifyObservers(new EntityChangeEvent<>(EntityChangeEventType.REQUEST_ADD, null, null));
+    }
+
+    public void updateRequest(Long id, RequestType status){
+        fRepo.updateRequest(id, status);
+        if(status == RequestType.ACCEPTED)
+            fRepo.acceptRequest(id);
+        notifyObservers(new EntityChangeEvent<>(EntityChangeEventType.REQUEST_UPDATE, null, null));
+    }
+
+    public int countActiveRequests(User user){
+        return fRepo.countActiveRequests(user.getId());
+    }
+
+    public void removeFriend(User fromUser, User toUser){
+        fRepo.removeFriend(fromUser.getId(), toUser.getId());
+        notifyObservers(new EntityChangeEvent<>(EntityChangeEventType.REQUEST_UPDATE, null, null));
+    }
+
+    @Override
+    public void addObserver(Observer<EntityChangeEvent<Chat>> e) {
+        observers.add(e);
+    }
+
+    @Override
+    public void removeObserver(Observer<EntityChangeEvent<Chat>> e) {
+        observers.remove(e);
+    }
+
+    @Override
+    public void notifyObservers(EntityChangeEvent<Chat> messageEntityChangeEvent) {
+        observers.forEach(o -> o.update(messageEntityChangeEvent));
     }
 }

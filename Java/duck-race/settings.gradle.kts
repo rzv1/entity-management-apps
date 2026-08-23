@@ -1,1 +1,1 @@
-rootProject.name = "L04_MAP"
+rootProject.name = "L06_MAP"

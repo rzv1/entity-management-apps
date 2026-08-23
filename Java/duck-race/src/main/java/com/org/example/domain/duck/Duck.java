@@ -2,70 +2,35 @@ package com.org.example.domain.duck;
 
 import com.org.example.domain.User;
 import com.org.example.domain.card.Card;
+import com.org.example.factory.DuckType;
+import com.org.example.factory.UserType;
+import lombok.Getter;
+import lombok.Setter;
 
+import java.util.List;
+
+@Getter
+@Setter
 public abstract class Duck extends User {
-    private String type;
-    private Double viteza;
-    private Double rezistenta;
+    private DuckType type;
+    private Double speed;
+    private Double resistance;
     private Long cardId;
-    private Card card;
 
-    public Duck(Long id, String username, String email, String password, String type, Double viteza, Double rezistenta) {
-        super(password, email, username, id);
-        this.type = type;
-        this.viteza = viteza;
-        this.rezistenta = rezistenta;
+    public Duck(String username, String email, String password) {
+        super(username, email, password);
     }
-    public Duck(){}
 
     @Override
     public String toString() {
-        return super.toString() + " | " + type + " | " + viteza + " | " + rezistenta;
-    }
-
-
-    public String getTip() {
-        return type;
-    }
-
-    public void setTip(String type) {
-        this.type = type;
-    }
-
-    public double getViteza() {
-        return viteza;
-    }
-
-    public void setViteza(Double viteza) {
-        this.viteza = viteza;
-    }
-
-    public double getRezistenta() {
-        return rezistenta;
-    }
-
-    public void setRezistenta(Double rezistenta) {
-        this.rezistenta = rezistenta;
-    }
-
-    public Card getCard() {
-        return card;
-    }
-
-    public Long getCardId() {
-        return cardId;
-    }
-
-    public void setCardId(Long cardId) {
-        this.cardId = cardId;
+        return getUserType() + " | " + speed + " | " + resistance;
     }
 
     @Override
-    public String getType() {
-        return "DUCK";
+    public UserType getUserType() {
+        return UserType.DUCK;
     }
 
-    public void setCard(Card card) {
-        this.card = card;
-    }
+    public abstract Card<? extends Duck> getCard(String name, List<Duck> members);
+
 }
