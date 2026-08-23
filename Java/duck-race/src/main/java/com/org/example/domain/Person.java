@@ -1,7 +1,6 @@
 package com.org.example.domain;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 public class Person extends User{
     private String nume;

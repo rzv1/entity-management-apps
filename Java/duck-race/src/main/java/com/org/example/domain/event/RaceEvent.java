@@ -1,7 +1,6 @@
 package com.org.example.domain.event;
 
 import com.org.example.domain.User;
-import com.org.example.domain.duck.SwimmingDuck;
 
 import java.util.List;
 

@@ -5,7 +5,6 @@ import com.org.example.domain.User;
 import com.org.example.exceptions.ValidationException;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 public class PersonValidator extends UserValidator{
     @Override

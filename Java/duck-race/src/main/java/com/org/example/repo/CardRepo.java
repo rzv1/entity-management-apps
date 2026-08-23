@@ -1,7 +1,6 @@
 package com.org.example.repo;
 
 import com.org.example.domain.duck.Duck;
-import com.org.example.domain.duck.FlyingAndSwimmingDuck;
 import com.org.example.domain.duck.FlyingDuck;
 import com.org.example.domain.duck.SwimmingDuck;
 import com.org.example.domain.card.Card;

@@ -1,7 +1,5 @@
 package com.org.example.repo;
 
-import com.org.example.repo.FriendshipDTO;
-
 public class FriendshipParser implements Parser<FriendshipDTO>{
 
     @Override
