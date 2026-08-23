@@ -1,6 +1,4 @@
-package com.org.example.entities;
-
-import com.org.example.domain.User;
+package com.org.example.domain;
 
 import java.util.Date;
 
