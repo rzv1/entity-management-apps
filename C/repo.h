@@ -1,5 +1,5 @@
 #pragma once
-#include "masina.h"
+#include "domain.h"
 #include <stdbool.h>
 
 #define REPO_SIZE 100
