@@ -1,4 +1,4 @@
-from src.Sortari.generic_sort import GenericSort
+from Sortari.generic_sort import GenericSort
 class QuickSort(GenericSort):
     def __init__(self, key=None, reverse=False, cmp=None):
         super().__init__(key, reverse, cmp)

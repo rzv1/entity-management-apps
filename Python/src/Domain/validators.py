@@ -1,4 +1,4 @@
-from src.Repository.repository import RepoError
+from Repository.repository import RepoError
 
 
 class ValidationError(Exception):

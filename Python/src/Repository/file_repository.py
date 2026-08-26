@@ -1,5 +1,5 @@
-from src.Domain.entities import *
-from src.Repository.repository import Repo, RepoError
+from Domain.entities import *
+from Repository.repository import Repo, RepoError
 
 
 class FileRepositoryStudent(Repo):

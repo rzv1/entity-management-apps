@@ -1,5 +1,5 @@
-from src.Domain.validators import ValidationError
-from src.Repository.repository import RepoError
+from Domain.validators import ValidationError
+from Repository.repository import RepoError
 
 
 class Console:
