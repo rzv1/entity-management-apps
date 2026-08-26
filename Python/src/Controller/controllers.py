@@ -1,10 +1,10 @@
-from src.Domain.entities import *
-from src.Sortari.quick_sort import QuickSort
-from src.Sortari.gnome_sort import GnomeSort
+from Domain.entities import *
+from Sortari.quick_sort import QuickSort
+from Sortari.gnome_sort import GnomeSort
 import random
 import string
 
-from src.Repository.repository import RepoError
+from Repository.repository import RepoError
 
 
 class StudentController:

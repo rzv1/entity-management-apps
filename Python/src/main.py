@@ -1,7 +1,7 @@
-from src.Controller.controllers import StudentController, LaboratoryController, StudentLaboratoryController
-from src.Domain.validators import StudentValidator, LaboratoryValidator, StudentLaboratoryValidator
-from src.Repository.file_repository import FileRepositoryStudent, FileRepositoryLaboratory, FileRepositoryStudentLaboratory
-from src.UI.console import Console
+from Controller.controllers import StudentController, LaboratoryController, StudentLaboratoryController
+from Domain.validators import StudentValidator, LaboratoryValidator, StudentLaboratoryValidator
+from Repository.file_repository import FileRepositoryStudent, FileRepositoryLaboratory, FileRepositoryStudentLaboratory
+from UI.console import Console
 
 studentRepo = FileRepositoryStudent("files/students.csv")
 laboratoryRepo = FileRepositoryLaboratory("files/laboratory.txt")
